@@ -37,3 +37,24 @@
   color: #7f8c8d;
   font-size: 1.1rem;
 }
+
+.expenses-summary {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  margin: 20px 0;
+  text-align: center;
+}
+
+.expenses-summary h3 {
+  color: #27ae60;
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+}
+
+.expenses-summary p {
+  color: #7f8c8d;
+  margin: 0;
+  font-size: 1.1rem;
+}
