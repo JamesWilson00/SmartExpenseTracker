@@ -29,6 +29,57 @@ app.get('/api/test', (req, res) => {
   res.json({ message: 'API is working!' });
 });
 
+app.get('/api/expenses', (req, res) => {
+  db.all("SELECT * FROM expenses ORDER BY date DESC", (err, rows) => {
+    if (err) {
+      res.status(500).json({ error: err.message });
+      return;
+    }
+    res.json(rows);
+  });
+});
+
+app.post('/api/expenses', (req, res) => {
+  const { amount, category, description, date } = req.body;
+  
+  if (!amount || !category || !date) {
+    res.status(400).json({ error: 'Amount, category, and date are required' });
+    return;
+  }
+
+  const stmt = db.prepare("INSERT INTO expenses (amount, category, description, date) VALUES (?, ?, ?, ?)");
+  stmt.run([amount, category, description || '', date], function(err) {
+    if (err) {
+      res.status(500).json({ error: err.message });
+      return;
+    }
+    res.json({
+      id: this.lastID,
+      amount,
+      category,
+      description,
+      date
+    });
+  });
+  stmt.finalize();
+});
+
+app.delete('/api/expenses/:id', (req, res) => {
+  const { id } = req.params;
+  
+  db.run("DELETE FROM expenses WHERE id = ?", id, function(err) {
+    if (err) {
+      res.status(500).json({ error: err.message });
+      return;
+    }
+    if (this.changes === 0) {
+      res.status(404).json({ error: 'Expense not found' });
+      return;
+    }
+    res.json({ message: 'Expense deleted successfully' });
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

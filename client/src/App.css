@@ -58,3 +58,30 @@
   margin: 0;
   font-size: 1.1rem;
 }
+
+.error-message {
+  background: #fdf2f2;
+  border: 2px solid #e74c3c;
+  color: #e74c3c;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.error-message button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #7f8c8d;
+  font-size: 1.2rem;
+}
